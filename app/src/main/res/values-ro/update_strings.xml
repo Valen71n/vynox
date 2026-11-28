@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_settings_title">Verifică actualizările</string>
+    <string name="update_checking">Se verifică actualizările…</string>
+    <string name="update_available">Actualizare disponibilă</string>
+    <string name="update_installed">Versiunea instalată: %1$s</string>
+    <string name="update_action">Actualizează</string>
+    <string name="update_later">Mai târziu</string>
+    <string name="update_close">Închide</string>
+    <string name="update_cancel">Anulează</string>
+    <string name="update_retry">Reîncearcă</string>
+    <string name="update_release_page">Pagina versiunii</string>
+    <string name="update_no_apk">Deschide pagina versiunii pentru a descărca această versiune.</string>
+    <string name="update_downloading">Se descarcă actualizarea</string>
+    <string name="update_downloaded">%1$s MB descărcați</string>
+    <string name="update_ready">Gata de instalare</string>
+    <string name="update_install">Instalează</string>
+    <string name="update_install_description">Android îți va cere să confirmi actualizarea. Dacă apare întrebarea, permite Vynox să instaleze aplicații și revino aici pentru a continua.</string>
+    <string name="update_failed_title">Actualizare indisponibilă</string>
+    <string name="update_check_failed">Nu s-au putut verifica actualizările. Încearcă din nou sau deschide pagina versiunii.</string>
+    <string name="update_download_failed">Actualizarea nu a putut fi descărcată sau verificată. Încearcă din nou sau deschide pagina versiunii.</string>
+    <string name="update_current_title">Ești la zi</string>
+    <string name="update_current_description">Vynox %1$s. Nu există o versiune mai nouă.</string>
+    <string name="update_now">Actualizează acum</string>
+    <string name="update_not_today">Nu azi</string>
+    <string name="update_eyebrow_new">Versiune nouă</string>
+    <string name="update_eyebrow_updated">Tocmai ai actualizat</string>
+    <string name="update_you_have">Ai %1$s</string>
+    <string name="update_you_have_size">Ai %1$s · %2$s MB</string>
+    <string name="update_progress_of">%1$s din %2$s MB</string>
+    <string name="update_notes_subtitle">Iată ce s-a schimbat în această versiune.</string>
+    <string name="update_continue">Continuă</string>
+    <string name="community_invite_eyebrow">Comunitate</string>
+    <string name="community_invite_title">Alătură-te comunității Vynox</string>
+    <string name="community_invite_message">Mulțumim că ai actualizat Vynox. Alătură-te pe Discord ca să trimiți feedback, să primești ajutor și să fii la curent.</string>
+    <string name="community_invite_join">Intră pe Discord</string>
+    <string name="community_invite_later">Poate mai târziu</string>
+</resources>

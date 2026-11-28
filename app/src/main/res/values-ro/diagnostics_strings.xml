@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Raport de diagnosticare</string>
+    <string name="diagnostics_subtitle">Erori recente, de atașat la un raport de eroare</string>
+    <string name="diagnostics_description">Raportul conține versiunile aplicației și ale Android, drepturile planului tău Spotify, dimensiunile bibliotecii și erorile recente. Nu conține nume de utilizator, adresă de e-mail, parolă, token sau ID-uri de piese și liste. Reproduce problema, apoi trimite raportul.</string>
+    <string name="diagnostics_send_title">Trimite raportul</string>
+    <string name="diagnostics_send_subtitle">Lipește-l într-un issue GitHub sau într-un mesaj</string>
+    <string name="diagnostics_share_action">Trimite</string>
+    <string name="diagnostics_copy_action">Copiază</string>
+    <string name="diagnostics_copied">Raport copiat</string>
+    <string name="diagnostics_clear_title">Șterge erorile recente</string>
+    <string name="diagnostics_clear_subtitle">Începe cu o listă goală înainte de a reproduce o problemă</string>
+    <string name="diagnostics_clear_action">Șterge</string>
+    <string name="diagnostics_loading">Se pregătește raportul…</string>
+</resources>

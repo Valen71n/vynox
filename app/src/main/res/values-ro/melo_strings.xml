@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="melo_home_eyebrow">SUNET PORNIT. LUMEA OPRITĂ.</string>
+    <string name="melo_home_title">Muzica ta.\nNimic altceva.</string>
+    <string name="melo_home_subtitle">Puțin mai puțin zgomot. Mult mai multă muzică.</string>
+    <string name="melo_discover">Descoperă muzică</string>
+    <string name="melo_intro">Făcut pentru ascultat.</string>
+    <string name="melo_intro_sources">Spotify. YouTube Music. Fișierele tale.\nTotul într-un loc liniștit.</string>
+    <string name="melo_edition">VYNOX / MUZICĂ, SIMPLU</string>
+    <string name="melo_updates_unavailable">Actualizările Vynox nu sunt configurate pentru această versiune.</string>
+    <string name="melo_previous">Piesa anterioară</string>
+    <string name="melo_next">Piesa următoare</string>
+    <string name="melo_pause">Pauză</string>
+    <string name="melo_player_description">Player Vynox: %1$s</string>
+    <string name="melo_home_compact_title">Ascultă acum</string>
+    <string name="melo_cover_of">Coperta pentru %1$s</string>
+    <string name="melo_connecting">Se conectează la dispozitiv…</string>
+    <string name="melo_preparing">Se pregătește redarea…</string>
+    <string name="melo_loading_audio">Se încarcă audio…</string>
+    <string name="melo_audio_details">Detalii audio</string>
+    <string name="melo_loading_library">Se încarcă muzica ta…</string>
+    <string name="melo_library_error_title">Muzica ta nu a putut fi reîmprospătată</string>
+    <string name="melo_retry">Reîncearcă</string>
+    <string name="melo_empty_home_title">Găsește următoarea ta favorită</string>
+    <string name="melo_empty_home_body">Redă o melodie sau salvează o listă. Muzica ta va apărea aici.</string>
+    <string name="melo_empty_library_title">Colecția ta începe aici</string>
+    <string name="melo_empty_library_body">Salvează muzica pe care o iubești ca s-o găsești aici.</string>
+    <string name="melo_empty_playlists_body">Creează o listă pentru piesele pe care vrei să le păstrezi împreună.</string>
+    <string name="melo_create_playlist">Creează listă</string>
+</resources>
