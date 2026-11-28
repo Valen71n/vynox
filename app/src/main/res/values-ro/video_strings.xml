@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_watch">Vizionează videoclipul</string>
+    <string name="video_back">Înapoi</string>
+    <string name="video_unavailable">Acest videoclip nu poate fi redat.</string>
+</resources>

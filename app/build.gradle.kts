@@ -36,8 +36,8 @@ android {
         applicationId = providers.gradleProperty("meloTestApplicationId").getOrElse("in.melo")
         minSdk = 26
         targetSdk = 36
-        versionCode = 9
-        versionName = "1.3.1"
+        versionCode = 10
+        versionName = "1.3.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // A fork must never offer the upstream APK as an update.
         buildConfigField("String", "UPDATE_REPOSITORY", "\"$updateRepository\"")
@@ -92,6 +92,8 @@ dependencies {
     implementation("androidx.media3:media3-session:1.11.1")
     implementation("androidx.media3:media3-datasource:1.11.1")
     implementation("androidx.media3:media3-datasource-okhttp:1.11.1")
+    // The YouTube video player: a PlayerView over the muxed stream.
+    implementation("androidx.media3:media3-ui:1.11.1")
     // The lyrics share video: the card over the song, encoded on the device.
     implementation("androidx.media3:media3-transformer:1.11.1")
     implementation("androidx.media3:media3-effect:1.11.1")

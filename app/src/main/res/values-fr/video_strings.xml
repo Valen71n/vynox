@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_watch">Regarder la vidéo</string>
+    <string name="video_back">Retour</string>
+    <string name="video_unavailable">Cette vidéo ne peut pas être lue.</string>
+</resources>

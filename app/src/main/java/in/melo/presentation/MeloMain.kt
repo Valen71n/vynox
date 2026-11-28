@@ -77,6 +77,7 @@ import `in`.melo.presentation.components.sanitizeNavigationBarBottomInset
 import `in`.melo.presentation.navigation.AppNavigation
 import `in`.melo.presentation.navigation.openMusic
 import `in`.melo.presentation.navigation.Screen
+import `in`.melo.presentation.navigation.navigateSafely
 import `in`.melo.presentation.navigation.navigateToTopLevelSafely
 import `in`.melo.presentation.screens.AccountScreen
 import `in`.melo.presentation.utils.AppHapticsConfig
@@ -126,6 +127,12 @@ fun MeloMain(model: MeloModel, pendingSharedLink: String? = null, onSharedLinkHa
     val spotifyLinkUnavailable = stringResource(R.string.spotify_link_unavailable)
     LaunchedEffect(message) {
         message?.let { snackbar.showSnackbar(it); model.consumeMessage() }
+    }
+    LaunchedEffect(navController) {
+        playerViewModel.videoNavigationRequests.collect { videoId ->
+            playerViewModel.collapsePlayerSheet()
+            navController.navigateSafely(Screen.YouTubeVideo.createRoute(videoId))
+        }
     }
     LaunchedEffect(pendingSharedLink) {
         val link = pendingSharedLink ?: return@LaunchedEffect

@@ -33,4 +33,7 @@ sealed class Screen(val route: String) {
     object ArtistDetail : Screen("artist_detail/{artistId}") {
         fun createRoute(artistId: Long) = "artist_detail/$artistId"
     }
+    object YouTubeVideo : Screen("youtube_video/{videoId}") {
+        fun createRoute(videoId: String) = "youtube_video/${URLEncoder.encode(videoId, "UTF-8")}"
+    }
 }

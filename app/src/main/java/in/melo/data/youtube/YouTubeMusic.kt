@@ -308,7 +308,33 @@ object YouTubeMusic {
         mintVisitor()?.let { token -> visitor = token; preferences?.edit { putString(KEY_VISITOR, token) } }
     }
 
-    private fun playerWithFallback(videoId: String, clients: List<YouTubeClient>): Pair<JSONObject, YouTubeClient> {
+    /** A picture-and-sound address (muxed format) for [videoId], for the video player. */
+    internal fun video(videoId: String, excluded: Set<String> = emptySet()): YouTubeStream {
+        val clients = YouTubeClient.entries.filterNot { it.clientName in excluded }
+        if (clients.isEmpty()) throw YouTubeFailure("No client could open this video.", "ALL_CLIENTS_EXCLUDED")
+        val (response, client) = playerWithFallback(videoId, clients, video = true)
+        val formats = videoFormats(response)
+        val js = if (formats.any { it.url == null }) runCatching { playerScript(videoId) }.getOrNull() else null
+        for (format in formats) {
+            val url = runCatching { format.url ?: decipher.playableUrl(format, js) }.getOrNull() ?: continue
+            // Some clients hand back addresses the CDN refuses without a proof-of-origin token.
+            if (!readable(url, client.userAgent)) continue
+            return YouTubeStream(videoId, url, client.userAgent, client.clientName, format.contentLength,
+                format.mimeType, format.bitrate, 0, System.currentTimeMillis() + DEFAULT_LIFETIME_MS)
+        }
+        Log.w("YouTubeMusic", "${client.clientName} video formats refused; trying the next client")
+        return video(videoId, excluded + client.clientName)
+    }
+
+    /** Whether the CDN serves the first byte of [url] to [userAgent]. */
+    private fun readable(url: String, userAgent: String): Boolean = runCatching {
+        http.newCall(Request.Builder().url(url).header("User-Agent", userAgent).header("Range", "bytes=0-0").build())
+            .execute().use { it.code == 200 || it.code == 206 }
+    }.getOrDefault(false)
+
+    private fun playerWithFallback(
+        videoId: String, clients: List<YouTubeClient>, video: Boolean = false,
+    ): Pair<JSONObject, YouTubeClient> {
         var status = "UNKNOWN"
         var reason = "No client answered."
         var timestamp: Int? = null
@@ -324,7 +350,8 @@ object YouTubeMusic {
             learnVisitor(response)
             val playability = response.optJSONObject("playabilityStatus")
             val current = playability?.optString("status").orEmpty()
-            val playable = audioFormats(response).any { it.url != null || it.signatureCipher != null }
+            val formats = if (video) videoFormats(response) else audioFormats(response)
+            val playable = formats.any { it.url != null || it.signatureCipher != null }
             if (current == "OK" && playable) return response to client
             status = current.ifBlank { "UNKNOWN" }
             reason = if (current == "OK") "This client needs a proof-of-origin token." else playability?.optString("reason").orEmpty().ifBlank { reason }

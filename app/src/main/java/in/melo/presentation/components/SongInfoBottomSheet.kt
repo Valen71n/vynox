@@ -40,6 +40,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.shape.CircleShape
 import `in`.melo.data.isLocalPlaylist
+import `in`.melo.data.model.toMusic
+import `in`.melo.data.youtube.youTubeVideoId
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -140,6 +142,15 @@ fun SongInfoBottomSheet(
             )
             Row2Actions(onAddToQueue = onAddToQueue, onAddNextToQueue = onAddNextToQueue)
             UpgradeQualityButton(song.id, onDismiss)
+            song.toMusic().youTubeVideoId?.let { videoId ->
+                MeloButton(
+                    text = stringResource(R.string.video_watch),
+                    onClick = { onDismiss(); playerViewModel.watchVideo(videoId) },
+                    modifier = Modifier.fillMaxWidth(),
+                    icon = MeloIcons.Tv,
+                    style = MeloButtonStyle.Tonal,
+                )
+            }
             RadioAndPinRow(
                 item = song.toMusic(),
                 playerViewModel = playerViewModel,

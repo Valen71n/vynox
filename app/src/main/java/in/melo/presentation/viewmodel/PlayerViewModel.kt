@@ -270,6 +270,10 @@ class PlayerViewModel(val model: MeloModel, private val scope: CoroutineScope) {
     val artistNavigationRequests: SharedFlow<Long> = mutableArtistNavigation.asSharedFlow()
     private val mutableAlbumNavigation = MutableSharedFlow<Long>(extraBufferCapacity = 1)
     val albumNavigationRequests: SharedFlow<Long> = mutableAlbumNavigation.asSharedFlow()
+    private val mutableVideoNavigation = MutableSharedFlow<String>(extraBufferCapacity = 1)
+    val videoNavigationRequests: SharedFlow<String> = mutableVideoNavigation.asSharedFlow()
+    /** Opens the YouTube video of [videoId] on top of the player, pausing the audio there. */
+    fun watchVideo(videoId: String) { mutableVideoNavigation.tryEmit(videoId) }
 
     private suspend fun relations(song: Song): List<Music> = try {
         model.trackRelations(song.toMusic()).onEach(::register)

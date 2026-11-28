@@ -7,10 +7,24 @@ Player muzical pentru Android: Spotify, YouTube Music și muzica de pe telefon, 
 
 Vynox este un fork al proiectului [Melo](https://github.com/aarush-io/melo) (GPL-3.0). Nucleul de logică este rescris în Rust, iar interfața rămâne în Kotlin și Jetpack Compose.
 
-## Captură de ecran
+## Capturi de ecran
 
 <p align="center">
-  <img src="docs/screenshots/login.png" width="300" alt="Vynox: ecran de conectare în română" />
+  <img src="docs/screenshots/login.png" width="200" alt="Ecran de conectare" />
+  <img src="docs/screenshots/home.png" width="200" alt="Acasă" />
+  <img src="docs/screenshots/explore.png" width="200" alt="Explorează" />
+  <img src="docs/screenshots/search.png" width="200" alt="Căutare" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/search-results.png" width="200" alt="Rezultatele căutării" />
+  <img src="docs/screenshots/now-playing.png" width="200" alt="Player" />
+  <img src="docs/screenshots/library.png" width="200" alt="Bibliotecă" />
+  <img src="docs/screenshots/podcasts.png" width="200" alt="Podcasturi" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/account.png" width="200" alt="Cont" />
+  <img src="docs/screenshots/video-button.png" width="200" alt="Butonul Vizionează videoclipul" />
+  <img src="docs/screenshots/video.png" width="200" alt="Player video YouTube" />
 </p>
 
 ## Funcții
@@ -19,6 +33,7 @@ Vynox este un fork al proiectului [Melo](https://github.com/aarush-io/melo) (GPL
 - **Bibliotecă și căutare**: Spotify, YouTube Music și fișierele de pe telefon, împreună. Căutare globală sau pe o singură sursă.
 - **Player**: culori extrase din copertă, versuri sincronizate cu cuvinte evidențiate, partajarea versurilor, coadă reordonabilă, minuterie de somn.
 - **Calitate**: Scăzută, Normală, Înaltă sau Fără pierderi, separat pentru Wi‑Fi și date mobile.
+- **Videoclipuri YouTube**: „Vizionează videoclipul” în meniul unei piese YouTube Music deschide clipul (720p sau 360p). Muzica se oprește cât timp rulează videoclipul.
 - **Descărcări** și mod offline.
 - **Personalizare**: pictograme de aplicație, stil Liquid Glass, egalizator, normalizarea volumului, gesturi și Discord Rich Presence.
 - **Română și engleză** în interfață.
@@ -26,8 +41,6 @@ Vynox este un fork al proiectului [Melo](https://github.com/aarush-io/melo) (GPL
 ## Stare
 
 Proiect în lucru. Nucleul Rust acoperă potrivirea pieselor (`melo-core`). Restul logicii (clienții Spotify și YouTube, persistența, descărcările) rămâne în Kotlin și urmează să fie mutat treptat.
-
-Lectura unui player video YouTube nu este încă implementată. Vynox redă audio prin ExoPlayer.
 
 ## Compilare
 

@@ -104,5 +104,12 @@ fun AppNavigation(
             Screen.ArtistDetail.route,
             arguments = listOf(navArgument("artistId") { type = NavType.LongType }),
         ) { entry -> ArtistDetailScreen(model, navController, entry.arguments?.getLong("artistId") ?: -1L) }
+        composable(
+            Screen.YouTubeVideo.route,
+            arguments = listOf(navArgument("videoId") { type = NavType.StringType }),
+        ) { entry ->
+            val id = URLDecoder.decode(entry.arguments?.getString("videoId").orEmpty(), "UTF-8")
+            `in`.melo.presentation.screens.YouTubeVideoScreen(model.ui, navController, id)
+        }
     }
 }
