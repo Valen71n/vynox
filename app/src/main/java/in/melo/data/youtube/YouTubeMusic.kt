@@ -310,8 +310,11 @@ object YouTubeMusic {
 
     /** A picture-and-sound address (muxed format) for [videoId], for the video player. */
     internal fun video(videoId: String, excluded: Set<String> = emptySet()): YouTubeStream {
+        // The client that opened the last video usually opens the next one: try it first.
         val clients = YouTubeClient.entries.filterNot { it.clientName in excluded }
+            .sortedBy { it.clientName != videoClient }
         if (clients.isEmpty()) throw YouTubeFailure("No client could open this video.", "ALL_CLIENTS_EXCLUDED")
+        val started = System.currentTimeMillis()
         val (response, client) = playerWithFallback(videoId, clients, video = true)
         val formats = videoFormats(response)
         val js = if (formats.any { it.url == null }) runCatching { playerScript(videoId) }.getOrNull() else null
@@ -319,12 +322,16 @@ object YouTubeMusic {
             val url = runCatching { format.url ?: decipher.playableUrl(format, js) }.getOrNull() ?: continue
             // Some clients hand back addresses the CDN refuses without a proof-of-origin token.
             if (!readable(url, client.userAgent)) continue
+            videoClient = client.clientName
+            Log.i("YouTubeMusic", "video $videoId via ${client.clientName} in ${System.currentTimeMillis() - started} ms")
             return YouTubeStream(videoId, url, client.userAgent, client.clientName, format.contentLength,
                 format.mimeType, format.bitrate, 0, System.currentTimeMillis() + DEFAULT_LIFETIME_MS)
         }
         Log.w("YouTubeMusic", "${client.clientName} video formats refused; trying the next client")
         return video(videoId, excluded + client.clientName)
     }
+
+    @Volatile private var videoClient: String? = null
 
     /** Whether the CDN serves the first byte of [url] to [userAgent]. */
     private fun readable(url: String, userAgent: String): Boolean = runCatching {

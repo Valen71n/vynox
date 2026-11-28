@@ -3,4 +3,10 @@
     <string name="video_watch">Vizionează videoclipul</string>
     <string name="video_back">Înapoi</string>
     <string name="video_unavailable">Acest videoclip nu poate fi redat.</string>
+    <string name="nav_bar_youtube">YouTube</string>
+    <string name="youtube_search_hint">Caută pe YouTube</string>
+    <string name="youtube_default_query">videoclipuri noi</string>
+    <string name="youtube_empty">Niciun videoclip găsit.</string>
+    <string name="youtube_error">YouTube nu poate fi accesat.</string>
+    <string name="youtube_up_next">Urmează</string>
 </resources>

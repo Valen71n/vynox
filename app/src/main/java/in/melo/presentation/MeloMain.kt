@@ -156,6 +156,7 @@ fun MeloMain(model: MeloModel, pendingSharedLink: String? = null, onSharedLinkHa
             BottomNavItem("Search", R.string.nav_bar_search, R.drawable.rounded_search_24, R.drawable.rounded_search_24, Screen.Search),
             BottomNavItem("Library", R.string.nav_bar_library, R.drawable.rounded_library_music_24, R.drawable.round_library_music_24, Screen.Library),
             BottomNavItem("Podcasts", R.string.nav_bar_podcasts, R.drawable.rounded_headphones_24, R.drawable.rounded_headphones_24, Screen.Podcasts),
+            BottomNavItem("YouTube", R.string.nav_bar_youtube, R.drawable.ic_youtube_tab_24, R.drawable.ic_youtube_tab_24, Screen.YouTube),
         )
     }
     val navBackStackEntry by navController.currentBackStackEntryAsState()

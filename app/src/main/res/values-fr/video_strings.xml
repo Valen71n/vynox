@@ -3,4 +3,10 @@
     <string name="video_watch">Regarder la vidéo</string>
     <string name="video_back">Retour</string>
     <string name="video_unavailable">Cette vidéo ne peut pas être lue.</string>
+    <string name="nav_bar_youtube">YouTube</string>
+    <string name="youtube_search_hint">Rechercher sur YouTube</string>
+    <string name="youtube_default_query">nouveaux clips</string>
+    <string name="youtube_empty">Aucune vidéo trouvée.</string>
+    <string name="youtube_error">Impossible de joindre YouTube.</string>
+    <string name="youtube_up_next">À suivre</string>
 </resources>

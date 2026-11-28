@@ -10,6 +10,7 @@ sealed class Screen(val route: String) {
     object Search : Screen("search")
     object Library : Screen("library")
     object Podcasts : Screen("podcasts")
+    object YouTube : Screen("youtube")
     object PodcastDetail : Screen("podcast_detail/{browseId}") {
         fun createRoute(browseId: String) = "podcast_detail/${URLEncoder.encode(browseId, "UTF-8")}"
     }

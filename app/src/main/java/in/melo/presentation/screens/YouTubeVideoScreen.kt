@@ -39,6 +39,14 @@ import androidx.navigation.NavHostController
 import `in`.melo.R
 import `in`.melo.data.youtube.YouTubeMusic
 import `in`.melo.data.youtube.YouTubeStream
+import `in`.melo.data.youtube.YouTubeWatchPage
+import `in`.melo.data.youtube.YouTubeWeb
+import `in`.melo.presentation.navigation.Screen
+import `in`.melo.presentation.navigation.navigateSafely
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import `in`.melo.presentation.icons.MeloIcons
 import `in`.melo.presentation.viewmodel.PlayerViewModel
 import kotlinx.coroutines.CancellationException
@@ -55,6 +63,10 @@ fun YouTubeVideoScreen(ui: PlayerViewModel, navController: NavHostController, vi
     val context = LocalContext.current
     var stream by remember(videoId) { mutableStateOf<YouTubeStream?>(null) }
     var failed by remember(videoId) { mutableStateOf(false) }
+    var page by remember(videoId) { mutableStateOf<YouTubeWatchPage?>(null) }
+    LaunchedEffect(videoId) {
+        page = withContext(Dispatchers.IO) { runCatching { YouTubeWeb.watch(videoId) }.getOrNull() }
+    }
     LaunchedEffect(videoId) {
         if (ui.stablePlayerState.value.isPlaying) ui.playPause()
         try {
@@ -96,6 +108,26 @@ fun YouTubeVideoScreen(ui: PlayerViewModel, navController: NavHostController, vi
                 )
                 failed -> Text(stringResource(R.string.video_unavailable), color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(16.dp))
                 else -> CircularProgressIndicator(color = MaterialTheme.colorScheme.onSurface)
+            }
+        }
+        val related = page?.related.orEmpty()
+        LazyColumn(
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 120.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            page?.title?.let { title ->
+                item(key = "title") {
+                    Column {
+                        Text(title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface)
+                        page?.channel?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    }
+                }
+            }
+            if (related.isNotEmpty()) item(key = "next") {
+                Text(stringResource(R.string.youtube_up_next), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+            }
+            items(related, key = { it.id }) { video ->
+                VideoRow(video) { navController.navigateSafely(Screen.YouTubeVideo.createRoute(video.id)) }
             }
         }
     }

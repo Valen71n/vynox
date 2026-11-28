@@ -26,6 +26,10 @@ Vynox este un fork al proiectului [Melo](https://github.com/aarush-io/melo) (GPL
   <img src="docs/screenshots/video-button.png" width="200" alt="Butonul Vizionează videoclipul" />
   <img src="docs/screenshots/video.png" width="200" alt="Player video YouTube" />
 </p>
+<p align="center">
+  <img src="docs/screenshots/youtube-tab.png" width="200" alt="Fila YouTube" />
+  <img src="docs/screenshots/youtube-watch.png" width="200" alt="Videoclip cu sugestii „Urmează”" />
+</p>
 
 ## Funcții
 
@@ -33,6 +37,7 @@ Vynox este un fork al proiectului [Melo](https://github.com/aarush-io/melo) (GPL
 - **Bibliotecă și căutare**: Spotify, YouTube Music și fișierele de pe telefon, împreună. Căutare globală sau pe o singură sursă.
 - **Player**: culori extrase din copertă, versuri sincronizate cu cuvinte evidențiate, partajarea versurilor, coadă reordonabilă, minuterie de somn.
 - **Calitate**: Scăzută, Normală, Înaltă sau Fără pierderi, separat pentru Wi‑Fi și date mobile.
+- **Fila YouTube**: căutare în tot YouTube, nu doar în muzică. Un videoclip se deschide cu titlul, canalul și lista „Urmează”, din care poți trece la următorul.
 - **Videoclipuri YouTube**: „Vizionează videoclipul” în meniul unei piese YouTube Music deschide clipul (720p sau 360p). Muzica se oprește cât timp rulează videoclipul.
 - **Descărcări** și mod offline.
 - **Personalizare**: pictograme de aplicație, stil Liquid Glass, egalizator, normalizarea volumului, gesturi și Discord Rich Presence.

@@ -66,6 +66,7 @@ fun AppNavigation(
         composable(Screen.Search.route) { SearchScreen(model, navController, paddingValues, onSearchBarActiveChange) }
         composable(Screen.Library.route) { LibraryScreen(model, navController, paddingValues) }
         composable(Screen.Podcasts.route) { `in`.melo.presentation.screens.PodcastsScreen(model, navController, paddingValues) }
+        composable(Screen.YouTube.route) { `in`.melo.presentation.screens.YouTubeScreen(model.ui, paddingValues) }
         composable(Screen.Settings.route) { SettingsScreen(model, navController) }
         composable(Screen.History.route) { `in`.melo.presentation.screens.HistoryScreen(model, navController) }
         composable(Screen.GoogleSignIn.route) { `in`.melo.presentation.screens.GoogleSignInScreen(model, navController) }

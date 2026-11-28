@@ -3,4 +3,10 @@
     <string name="video_watch">Watch video</string>
     <string name="video_back">Back</string>
     <string name="video_unavailable">This video cannot be played.</string>
+    <string name="nav_bar_youtube">YouTube</string>
+    <string name="youtube_search_hint">Search YouTube</string>
+    <string name="youtube_default_query">new music videos</string>
+    <string name="youtube_empty">No video found.</string>
+    <string name="youtube_error">YouTube could not be reached.</string>
+    <string name="youtube_up_next">Up next</string>
 </resources>
