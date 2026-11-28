@@ -11,7 +11,6 @@ Vynox este un fork al proiectului [Melo](https://github.com/aarush-io/melo) (GPL
 
 <p align="center">
   <img src="docs/screenshots/login.png" width="300" alt="Vynox: ecran de conectare în română" />
-  <img src="docs/screenshots/home.png" width="300" alt="Vynox: ecranul de start" />
 </p>
 
 ## Funcții
