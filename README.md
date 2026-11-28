@@ -50,8 +50,6 @@ Pentru un APK semnat de lansare, creează cheia cu `scripts/create-signing-key.p
 GPL-3.0, ca proiectul original. Vezi [LICENSE](LICENSE).
 
 ## Credite
-
-- [aarush-io/melo](https://github.com/aarush-io/melo): proiectul de bază.
 - Clienții YouTube Music și Spotify sunt portați din proiectele menționate în fișierele lor sursă.
 
 Serviciile Spotify și YouTube nu sunt API-uri publice pentru aplicații de terță parte. Pot schimba protocolul fără avertisment, iar utilizarea lor poate încălca termenii acestor servicii.
