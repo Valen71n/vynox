@@ -42,9 +42,9 @@ qui réunit Spotify (métadonnées), YouTube Music (audio), les fichiers locaux,
 ### Rust (`rust/`)
 - Workspace `rust/Cargo.toml`, crate `melo-core` (cdylib + lib), toolchain `stable-x86_64-pc-windows-gnu`.
 - Contenu actuel : `matching.rs` (score de correspondance Spotify → YouTube Music), 9 tests.
-- Appelé depuis `data/youtube/TrackMatcher.kt` (`score()` délègue à Rust).
+- Appelé depuis `data/youtube/TrackMatcher.kt` : `score()` délègue à Rust ; si la bibliothèque native ne se charge pas (`LinkageError` : tests JVM, build sans cargo-ndk), il bascule sur `scoreKotlin()`, portage des mêmes règles. Toute règle changée dans `matching.rs` doit l'être aussi dans `scoreKotlin()`.
 - Bindings Kotlin générés : `app/src/main/java/uniffi/melo_core/melo_core.kt` (**commité**).
-- Bibliothèques natives `app/src/main/jniLibs/*/libmelo_core.so` : **non commitées** (`*.so` ignoré). Sans elles, l'app compile mais `TrackMatcher` plante à l'exécution.
+- Bibliothèques natives `app/src/main/jniLibs/*/libmelo_core.so` : **non commitées** (`*.so` ignoré). Sans elles, l'app marche avec le repli Kotlin.
 
 Commandes :
 ```powershell
@@ -62,7 +62,7 @@ Après un changement d'API Rust, régénérer les bindings (`uniffi-bindgen gene
 | `playback/` | Service Media3 (`MeloPlaybackService`), `SpotifyPlayer` (file d'attente), sources de données (`YouTubeDataSource`, `RangedHttpDataSource`, `AddonMediaSource`), cache, téléchargements, égaliseur. |
 | `presentation/` | Compose : `MeloMain.kt` (racine, barre d'onglets, mini-lecteur), `navigation/` (routes), `screens/`, `components/`, `viewmodel/PlayerViewModel.kt`. |
 | `ui/` | Thème, couleurs, style « glass ». |
-| `update/` | Vérification et téléchargement des mises à jour depuis les releases GitHub. |
+| `update/` | Mises à jour depuis les releases GitHub de `Valen71n/vynox` (défaut de `meloUpdateRepository` dans `app/build.gradle.kts`), APK attendue `Vynox-vX.Y.Z.apk`. |
 | `utils/` | Outils divers. |
 
 ### Navigation
@@ -99,7 +99,8 @@ Après un changement d'API Rust, régénérer les bindings (`uniffi-bindgen gene
 .\gradlew.bat :app:lintDebug                     # lint
 bash scripts/check-ui-tokens.sh                  # jetons UI partagés (aussi en CI)
 ```
-- La CI (`.github/workflows/build.yml`) lance assemble + tests + lint, **sans** compiler le Rust.
+- La CI (`.github/workflows/build.yml`) lance assemble + tests + lint, **sans** compiler le Rust (l'APK de CI utilise donc le repli Kotlin).
+- Les tests JVM tournent toujours avec le repli Kotlin (JNA n'a pas de bibliothèque desktop) ; les règles Rust sont couvertes par `cargo test -p melo-core`.
 - Test manuel : émulateur `melo_api36` (`C:\Android\sdk`), `adb install -r app\build\outputs\apk\debug\app-debug.apk`.
 - Captures d'écran : `adb shell screencap -p /sdcard/s.png` puis `adb pull` (jamais `adb exec-out … >` sous PowerShell : PNG corrompu). Les ranger dans `docs/screenshots/` et les ajouter à la galerie du README.
 - Ne jamais annoncer un test réussi sans l'avoir exécuté.

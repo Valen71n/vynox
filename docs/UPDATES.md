@@ -2,9 +2,10 @@
 
 ## Behavior
 
-Update checks are disabled by default for source builds. To enable them, pass
-`-PmeloUpdateRepository=aarush-io/Melo` when building. No build falls back
-to another project's releases. An unconfigured manual check explains that updates
+Vynox builds check the releases of `Valen71n/vynox` by default. Pass
+`-PmeloUpdateRepository=owner/repository` to use another repository, or an empty
+value (`-PmeloUpdateRepository=`) to disable checks. No build falls back to
+another project's releases. An unconfigured manual check explains that updates
 are unavailable rather than reporting a false up-to-date result.
 
 A configured build checks the latest public stable release of its repository each time

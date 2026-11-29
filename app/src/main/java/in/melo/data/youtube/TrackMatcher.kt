@@ -46,13 +46,22 @@ object TrackMatcher {
             .maxByOrNull { it.second }
 
     /** 0..1: title (45 %), artist (35 %) and duration (20 %), minus versions the original is not. */
-    // Scoring lives in the Rust core (melo-core/src/matching.rs); this keeps the Kotlin tests' signature.
-    fun score(query: MatchQuery, candidate: Music): Double = coreScore(
-        CoreMatchQuery(query.title, query.artists, query.durationMs, query.album),
-        MatchCandidate(candidate.title, candidate.subtitle, candidate.album, candidate.durationMs),
-    )
+    // Scoring lives in the Rust core (melo-core/src/matching.rs). Without the native library (JVM
+    // tests, a build that skipped cargo-ndk) the Kotlin port of the same rules answers instead.
+    fun score(query: MatchQuery, candidate: Music): Double {
+        if (nativeScoring) try {
+            return coreScore(
+                CoreMatchQuery(query.title, query.artists, query.durationMs, query.album),
+                MatchCandidate(candidate.title, candidate.subtitle, candidate.album, candidate.durationMs),
+            )
+        } catch (_: LinkageError) {
+            nativeScoring = false
+        }
+        return scoreKotlin(query, candidate)
+    }
 
-    @Suppress("unused")
+    @Volatile private var nativeScoring = true
+
     private fun scoreKotlin(query: MatchQuery, candidate: Music): Double {
         val title = titleSimilarity(query.title, candidate.title)
         if (title < MIN_TITLE) return 0.0

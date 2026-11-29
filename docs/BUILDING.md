@@ -1,6 +1,6 @@
 # Build Melo from source
 
-These instructions are for contributors and people who want to build Melo themselves. Most users should install the signed APK from [GitHub Releases](https://github.com/aarush-io/melo/releases/latest).
+These instructions are for contributors and people who want to build Melo themselves. Most users should install the signed APK from [GitHub Releases](https://github.com/Valen71n/vynox/releases/latest).
 
 ## Requirements
 
@@ -16,7 +16,7 @@ Clone the repository and configure the Android SDK using `ANDROID_HOME` or an ig
 Build and package the signed release:
 
 ~~~powershell
-.\gradlew.bat :app:assembleRelease -PmeloUpdateRepository=aarush-io/melo
+.\gradlew.bat :app:assembleRelease
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-release.ps1
 ~~~
 
