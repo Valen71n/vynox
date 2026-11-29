@@ -74,7 +74,7 @@ cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -o app/src/main/jniLibs build --
 .\gradlew.bat :app:assembleDebug
 ```
 
-Bibliotecile `.so` și bindingurile Kotlin generate nu sunt în repo. Trebuie construite local, cu comenzile de mai sus. Pentru bindingurile UniFFI, rulează `uniffi-bindgen generate` pe biblioteca `melo_core` compilată pentru gazdă.
+Bibliotecile `.so` nu sunt în repo: construiește-le local cu comenzile de mai sus, altfel aplicația se oprește la potrivirea pieselor. Bindingurile Kotlin generate (`app/src/main/java/uniffi/melo_core/`) sunt în repo; după o schimbare a API-ului Rust, regenerează-le cu `uniffi-bindgen generate` pe biblioteca `melo_core` compilată pentru gazdă.
 
 Pentru un APK semnat de lansare, creează cheia cu `scripts/create-signing-key.ps1`. Cheia și fișierul ei de proprietăți rămân în `.signing/`, care nu se urcă în git.
 
