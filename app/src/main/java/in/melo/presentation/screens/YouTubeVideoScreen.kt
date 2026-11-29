@@ -29,6 +29,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.media3.common.AudioAttributes
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.okhttp.OkHttpDataSource
@@ -52,6 +54,23 @@ import `in`.melo.presentation.viewmodel.PlayerViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import android.content.pm.ActivityInfo
+import android.content.res.Configuration
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
 
 /**
  * The picture of a YouTube video, from its muxed stream. Audio playback pauses while it is open,
@@ -80,8 +99,11 @@ fun YouTubeVideoScreen(ui: PlayerViewModel, navController: NavHostController, vi
     val player = remember(stream) {
         stream?.let { resolved ->
             // The address only works with the user agent of the client that obtained it.
-            val source = DefaultMediaSourceFactory(OkHttpDataSource.Factory(YouTubeMusic.http).setUserAgent(resolved.userAgent))
-            ExoPlayer.Builder(context).setMediaSourceFactory(source).build().apply {
+            val http = OkHttpDataSource.Factory(YouTubeMusic.http).setUserAgent(resolved.userAgent)
+            val source = DefaultMediaSourceFactory(`in`.melo.playback.RangedHttpDataSource.Factory(http))
+            // Audio focus: the music player and the video pause each other instead of playing together.
+            val audio = AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build()
+            ExoPlayer.Builder(context).setMediaSourceFactory(source).setAudioAttributes(audio, true).build().apply {
                 setMediaItem(MediaItem.fromUri(resolved.url))
                 prepare()
                 playWhenReady = true
@@ -90,26 +112,58 @@ fun YouTubeVideoScreen(ui: PlayerViewModel, navController: NavHostController, vi
     }
     DisposableEffect(player) { onDispose { player?.release() } }
 
+    // Full screen: from the player's button (locks landscape) or by turning the phone sideways.
+    val activity = remember(context) { context.findActivity() }
+    var fullscreen by rememberSaveable { mutableStateOf(false) }
+    val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    val immersive = fullscreen || landscape
+    DisposableEffect(fullscreen) {
+        activity?.requestedOrientation =
+            if (fullscreen) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        onDispose { activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED }
+    }
+    DisposableEffect(immersive) {
+        val window = activity?.window
+        val bars = window?.let { WindowCompat.getInsetsController(it, it.decorView) }
+        if (immersive) {
+            bars?.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            bars?.hide(WindowInsetsCompat.Type.systemBars())
+        } else bars?.show(WindowInsetsCompat.Type.systemBars())
+        onDispose { bars?.show(WindowInsetsCompat.Type.systemBars()) }
+    }
+    BackHandler(enabled = fullscreen) { fullscreen = false }
+
+    val picture: @Composable (Modifier) -> Unit = { modifier ->
+        Box(modifier.background(Color.Black), contentAlignment = Alignment.Center) {
+            when {
+                player != null -> AndroidView(
+                    factory = {
+                        PlayerView(it).apply {
+                            useController = true
+                            keepScreenOn = true
+                            setFullscreenButtonClickListener { wanted -> fullscreen = wanted }
+                        }
+                    },
+                    update = { view -> view.player = player; view.setFullscreenButtonState(immersive) },
+                    modifier = Modifier.fillMaxSize(),
+                )
+                failed -> Text(stringResource(R.string.video_unavailable), color = Color.White, modifier = Modifier.padding(16.dp))
+                else -> CircularProgressIndicator(color = Color.White)
+            }
+        }
+    }
+    if (immersive) {
+        picture(Modifier.fillMaxSize())
+        return
+    }
+
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { navController.popBackStack() }) {
                 Icon(imageVector = MeloIcons.ArrowBack, contentDescription = stringResource(R.string.video_back))
             }
         }
-        Box(
-            Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(Color.Black),
-            contentAlignment = Alignment.Center,
-        ) {
-            when {
-                player != null -> AndroidView(
-                    factory = { PlayerView(it).apply { useController = true } },
-                    update = { view -> view.player = player },
-                    modifier = Modifier.fillMaxSize(),
-                )
-                failed -> Text(stringResource(R.string.video_unavailable), color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(16.dp))
-                else -> CircularProgressIndicator(color = MaterialTheme.colorScheme.onSurface)
-            }
-        }
+        picture(Modifier.fillMaxWidth().aspectRatio(16f / 9f))
         val related = page?.related.orEmpty()
         LazyColumn(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 120.dp),

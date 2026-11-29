@@ -30,6 +30,9 @@ Vynox este un fork al proiectului [Melo](https://github.com/aarush-io/melo) (GPL
   <img src="docs/screenshots/youtube-tab.png" width="200" alt="Fila YouTube" />
   <img src="docs/screenshots/youtube-watch.png" width="200" alt="Videoclip cu sugestii „Urmează”" />
 </p>
+<p align="center">
+  <img src="docs/screenshots/youtube-fullscreen.png" width="600" alt="Videoclip pe tot ecranul" />
+</p>
 
 ## Funcții
 
@@ -37,11 +40,23 @@ Vynox este un fork al proiectului [Melo](https://github.com/aarush-io/melo) (GPL
 - **Bibliotecă și căutare**: Spotify, YouTube Music și fișierele de pe telefon, împreună. Căutare globală sau pe o singură sursă.
 - **Player**: culori extrase din copertă, versuri sincronizate cu cuvinte evidențiate, partajarea versurilor, coadă reordonabilă, minuterie de somn.
 - **Calitate**: Scăzută, Normală, Înaltă sau Fără pierderi, separat pentru Wi‑Fi și date mobile.
-- **Fila YouTube**: căutare în tot YouTube, nu doar în muzică. Un videoclip se deschide cu titlul, canalul și lista „Urmează”, din care poți trece la următorul.
+- **Fila YouTube**: căutare în tot YouTube, nu doar în muzică. Un videoclip se deschide cu titlul, canalul și lista „Urmează”, din care poți trece la următorul. Ecran complet cu butonul playerului sau rotind telefonul, fără ca videoclipul să se reia. Bara de muzică dispare cât timp privești, iar muzica și videoclipul se opresc unul pe altul.
 - **Videoclipuri YouTube**: „Vizionează videoclipul” în meniul unei piese YouTube Music deschide clipul (720p sau 360p). Muzica se oprește cât timp rulează videoclipul.
 - **Descărcări** și mod offline.
 - **Personalizare**: pictograme de aplicație, stil Liquid Glass, egalizator, normalizarea volumului, gesturi și Discord Rich Presence.
 - **Română și engleză** în interfață.
+
+## Descărcare
+
+Ultima versiune: [Vynox-v1.3.3.apk](https://github.com/Valen71n/vynox/releases/latest/download/Vynox-v1.3.3.apk). Versiunile anterioare rămân disponibile:
+
+| Versiune | Noutăți | APK |
+|---|---|---|
+| 1.3.3 | Fila YouTube: căutare în tot YouTube, lista „Urmează”, ecran complet | [Vynox-v1.3.3.apk](https://github.com/Valen71n/vynox/releases/download/v1.3.3/Vynox-v1.3.3.apk) |
+| 1.3.2 | „Vizionează videoclipul” pentru piesele YouTube Music | [Vynox-v1.3.2.apk](https://github.com/Valen71n/vynox/releases/download/v1.3.2/Vynox-v1.3.2.apk) |
+| 1.3.1 | Prima versiune Vynox: nucleu Rust, interfață în română | [Vynox-v1.3.1.apk](https://github.com/Valen71n/vynox/releases/download/v1.3.1/Vynox-v1.3.1.apk) |
+
+Toate versiunile: [Releases](https://github.com/Valen71n/vynox/releases).
 
 ## Stare
 
